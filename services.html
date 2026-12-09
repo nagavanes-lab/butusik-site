@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Защита в суде, составление договоров, взыскание выплат." />
+  <title>Услуги — Коллегия адвокатов «Бутусик»</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo" aria-label="Бутусик — на главную">
+        <span class="logo__mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v18M3 7h18M5 7l-2 7h4l-2-7zm14 0l-2 7h4l-2-7zM8 21h8"/>
+          </svg>
+        </span>
+        <span class="logo__text">
+          <span class="logo__title">Бутусик</span>
+          <span class="logo__subtitle">Коллегия адвокатов</span>
+        </span>
+      </a>
+
+      <nav class="nav" id="mainNav" aria-label="Основная навигация">
+        <a href="index.html" class="nav__link">Главная</a>
+        <a href="services.html" class="nav__link nav__link--active">Услуги</a>
+        <a href="practice.html" class="nav__link">Направления</a>
+        <a href="about.html" class="nav__link">О деятельности</a>
+        <a href="team.html" class="nav__link">Команда</a>
+        <a href="certificates.html" class="nav__link">Сертификаты</a>
+        <a href="contacts.html" class="nav__link">Контакты</a>
+      </nav>
+
+      <div class="header__actions">
+        <button type="button" class="btn btn--primary btn--sm" data-open-modal="callback">
+          Обратная связь
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Ключевые компетенции</span>
+        <h1 class="page-hero__title">Услуги коллегии адвокатов</h1>
+        <p class="page-hero__subtitle">
+          Комплексная правовая поддержка физических лиц и бизнеса: от стратегической консультации и подготовки документов до защиты в судах всех инстанций.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section--white">
+      <div class="container">
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-card__icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+            </div>
+            <h2 class="service-card__title">Защита в суде</h2>
+            <p class="service-card__desc">
+              Квалифицированная защита и представительство в судах общей юрисдикции и арбитражных судах любых инстанций — от первой инстанции до Верховного Суда РФ.
+            </p>
+            <button type="button" class="service-card__link" data-open-modal="callback" data-subject="Защита в суде">
+              Обсудить дело <span>→</span>
+            </button>
+          </article>
+
+          <article class="service-card">
+            <div class="service-card__icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+              </svg>
+            </div>
+            <h2 class="service-card__title">Составление договоров</h2>
+            <p class="service-card__desc">
+              Правовая экспертиза и разработка договоров любой сложности, сопровождение сделок с недвижимостью, корпоративных соглашений и минимизация рисков.
+            </p>
+            <button type="button" class="service-card__link" data-open-modal="callback" data-subject="Составление договоров">
+              Заказать экспертизу <span>→</span>
+            </button>
+          </article>
+
+          <article class="service-card">
+            <div class="service-card__icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/>
+              </svg>
+            </div>
+            <h2 class="service-card__title">Взыскание выплат</h2>
+            <p class="service-card__desc">
+              Взыскание страховых, налоговых выплат и задолженности, а также полное возмещение судебных расходов и затрат на оплату услуг адвоката с проигравшей стороны.
+            </p>
+            <button type="button" class="service-card__link" data-open-modal="callback" data-subject="Взыскание выплат">
+              Оценить перспективы <span>→</span>
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>© 2026 Коллегия адвокатов «Бутусик».</div>
+      <div>Конфиденциальность · Адвокатская тайна · Защита прав доверителей</div>
+    </div>
+  </footer>
+
+  <!-- Callback Modal -->
+  <div class="modal" id="callbackModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal__dialog">
+      <button type="button" class="modal__close" data-close-modal aria-label="Закрыть окно">✕</button>
+      <h3 id="modalTitle" style="font-family: var(--font-serif); font-size: 1.875rem; margin-bottom: 6px;">Обратная связь</h3>
+      <p style="color: var(--text-secondary); font-size: 0.9375rem; margin-bottom: 22px;">
+        Оставьте контактные данные — профильный адвокат свяжется с вами для конфиденциальной консультации.
+      </p>
+      <form id="modalCallbackForm">
+        <div class="form-group">
+          <label for="modalSubject">Тема обращения</label>
+          <input type="text" id="modalSubject" name="subject" class="form-control" value="Юридическая консультация" />
+        </div>
+        <div class="form-group">
+          <label for="modalName">Ваше имя</label>
+          <input type="text" id="modalName" name="name" class="form-control" placeholder="Как к вам обращаться" required />
+        </div>
+        <div class="form-group">
+          <label for="modalPhone">Телефон</label>
+          <input
+            type="tel"
+            id="modalPhone"
+            name="phone"
+            class="form-control"
+            placeholder="+7-999-999-99-99"
+            pattern="\+7-\d{3}-\d{3}-\d{2}-\d{2}"
+            maxlength="16"
+            inputmode="numeric"
+            required
+          />
+        </div>
+        <button type="submit" class="btn btn--primary" style="width: 100%;">Отправить</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Floating Messenger Widget -->
+  <div class="messenger-widget">
+    <div class="messenger-menu" id="messengerMenu" role="menu" aria-label="Выбор мессенджера">
+      <div class="messenger-menu__title">Написать в мессенджер</div>
+      <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="messenger-item" role="menuitem">
+        <span class="messenger-item__badge messenger-item__badge--wa">WA</span>
+        <span>WhatsApp</span>
+      </a>
+      <a href="https://t.me/" target="_blank" rel="noopener noreferrer" class="messenger-item" role="menuitem">
+        <span class="messenger-item__badge messenger-item__badge--tg">TG</span>
+        <span>Telegram</span>
+      </a>
+      <a href="https://max.ru/" target="_blank" rel="noopener noreferrer" class="messenger-item" role="menuitem">
+        <span class="messenger-item__badge messenger-item__badge--max">MAX</span>
+        <span>MAX</span>
+      </a>
+    </div>
+    <button type="button" class="messenger-fab" id="messengerFab" aria-label="Выбрать мессенджер" aria-expanded="false" aria-controls="messengerMenu">
+      <svg class="icon-chat" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+      </svg>
+      <svg class="icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <line x1="18" y1="6" x2="6" y2="18"/>
+        <line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c5a059" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+    <span id="toastText">Заявка принята! Мы свяжемся с вами в ближайшее время.</span>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
