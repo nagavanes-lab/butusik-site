@@ -1,5 +1,6 @@
-// Укажите вашу почту для получения заявок через FormSubmit (например: 'advokat@example.ru')
+// Почта получателя и опциональный ключ Web3Forms (https://web3forms.com/)
 const CONTACT_EMAIL = 'etoje7up@yandex.ru';
+const WEB3FORMS_KEY = '';
 
 document.addEventListener('DOMContentLoaded', () => {
   const header = document.getElementById('header');
@@ -62,13 +63,22 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.modal.is-open').forEach((m) => m.classList.remove('is-open'));
   };
 
+  const selectModalSubject = (value) => {
+    if (!modalSubject) return;
+    const desired = value || 'Юридическая консультация';
+    const hasOption = Array.from(modalSubject.options).some((opt) => opt.value === desired);
+    if (!hasOption) {
+      const opt = new Option(desired, desired);
+      modalSubject.add(opt);
+    }
+    modalSubject.value = desired;
+  };
+
   document.querySelectorAll('[data-open-modal="callback"]').forEach((trigger) => {
     trigger.addEventListener('click', (e) => {
       e.preventDefault();
       closeAllModals();
-      if (modalSubject) {
-        modalSubject.value = trigger.dataset.subject || 'Юридическая консультация';
-      }
+      selectModalSubject(trigger.dataset.subject);
       callbackModal.classList.add('is-open');
       setTimeout(() => modalPhone?.focus(), 60);
     });
@@ -122,7 +132,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Toast & Form Submission (Email via FormSubmit)
+  // Toast & Form Submission
   const toast = document.getElementById('toast');
   const toastText = document.getElementById('toastText');
   let toastTimer = null;
@@ -133,10 +143,30 @@ document.addEventListener('DOMContentLoaded', () => {
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => {
       toast.classList.remove('is-visible');
-    }, 5000);
+    }, 5500);
   };
 
   const phonePattern = /^\+7-\d{3}-\d{3}-\d{2}-\d{2}$/;
+
+  const postWithTimeout = async (url, payload, timeoutMs = 6000) => {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify(payload),
+        signal: controller.signal,
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return await res.json();
+    } finally {
+      clearTimeout(timer);
+    }
+  };
 
   const handleFormSubmit = (form, isModal) => {
     if (!form) return;
@@ -157,47 +187,48 @@ document.addEventListener('DOMContentLoaded', () => {
       const subject = (formData.get('subject') || formData.get('category') || 'Заявка с сайта «Бутусик»').toString().trim();
       const message = (formData.get('message') || '').toString().trim();
 
-      if (!CONTACT_EMAIL) {
-        showToast('Почта получателя ещё не указана в настройках сайта (CONTACT_EMAIL).');
-        return;
-      }
-
       if (submitBtn) {
         submitBtn.disabled = true;
         submitBtn.textContent = 'Отправка...';
       }
 
       try {
-        const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(CONTACT_EMAIL)}`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Accept: 'application/json',
-          },
-          body: JSON.stringify({
+        if (WEB3FORMS_KEY) {
+          await postWithTimeout('https://api.web3forms.com/submit', {
+            access_key: WEB3FORMS_KEY,
+            subject: `Новая заявка: ${subject}`,
+            from_name: name,
+            Имя: name,
+            Телефон: phone,
+            Тема: subject,
+            Сообщение: message || 'Не указано',
+          });
+        } else {
+          await postWithTimeout(`https://formsubmit.co/ajax/${encodeURIComponent(CONTACT_EMAIL)}`, {
             _subject: `Новая заявка: ${subject}`,
             Имя: name,
             Телефон: phone,
             Тема: subject,
             Сообщение: message || 'Не указано',
-          }),
-        });
-
-        if (!res.ok) {
-          throw new Error('Ошибка отправки');
+          });
         }
 
         form.reset();
-        if (isModal) {
-          closeAllModals();
-        }
+        if (isModal) closeAllModals();
         showToast(
           name
             ? `${name}, ваша заявка отправлена! Мы свяжемся с вами в ближайшее время.`
-            : 'Заявка отправлена на почту! Мы свяжемся с вами в ближайшее время.'
+            : 'Заявка отправлена! Мы свяжемся с вами в ближайшее время.'
         );
       } catch (err) {
-        showToast('Не удалось отправить заявку. Попробуйте ещё раз чуть позже.');
+        // Fallback: open mail client with prefilled application if external form endpoint is blocked/slow
+        const mailSubject = encodeURIComponent(`Заявка с сайта «Бутусик»: ${subject}`);
+        const mailBody = encodeURIComponent(
+          `Имя: ${name}\nТелефон: ${phone}\nТема: ${subject}\nСообщение: ${message || 'Не указано'}`
+        );
+        window.location.href = `mailto:${CONTACT_EMAIL}?subject=${mailSubject}&body=${mailBody}`;
+        if (isModal) closeAllModals();
+        showToast('Открываем почтовый клиент для отправки заявки на etoje7up@yandex.ru');
       } finally {
         if (submitBtn) {
           submitBtn.disabled = false;
