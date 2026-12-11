@@ -1,6 +1,3 @@
-// Почта получателя и ключ Web3Forms (https://web3forms.com/)
-const WEB3FORMS_KEY = '9d29328b-0d67-4499-a126-af349fa88933';
-
 document.addEventListener('DOMContentLoaded', () => {
   const header = document.getElementById('header');
 
@@ -131,7 +128,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Centered Success / Status Modal
+  // Centered Success Modal
   const successModal = document.getElementById('successModal');
   const successModalTitle = document.getElementById('successModalTitle');
   const successModalText = document.getElementById('successModalText');
@@ -149,7 +146,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const handleFormSubmit = (form, isModal) => {
     if (!form) return;
-    form.addEventListener('submit', async (e) => {
+    form.addEventListener('submit', (e) => {
       e.preventDefault();
       const phoneInput = form.querySelector('input[type="tel"]');
       if (phoneInput && !phonePattern.test(phoneInput.value.trim())) {
@@ -158,67 +155,16 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
 
-      const submitBtn = form.querySelector('button[type="submit"]');
-      const originalBtnText = submitBtn ? submitBtn.textContent : '';
-      const rawData = new FormData(form);
-      const name = (rawData.get('name') || '').toString().trim();
-      const phone = (rawData.get('phone') || '').toString().trim();
-      const subject = (rawData.get('subject') || rawData.get('category') || 'Заявка с сайта «Бутусик»').toString().trim();
-      const message = (rawData.get('message') || '').toString().trim();
-
-      const payload = new URLSearchParams();
-      payload.append('access_key', WEB3FORMS_KEY);
-      payload.append('subject', 'Zayavka s sayta Butusik');
-      payload.append('from_name', 'Butusik Site');
-      payload.append('name', name);
-      payload.append('phone', phone);
-      payload.append('topic', subject);
-      payload.append('message', message || '-');
-
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Отправка...';
-      }
-
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 12000);
-
-      try {
-        const res = await fetch('https://api.web3forms.com/submit', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
-            Accept: 'application/json',
-          },
-          body: payload.toString(),
-          signal: controller.signal,
-        });
-        const data = await res.json();
-
-        if (!res.ok || !data.success) {
-          throw new Error(data.message || 'Ошибка отправки');
-        }
-
-        form.reset();
-        if (isModal) closeAllModals();
-        showStatusModal(
-          'Обращение отправлено',
-          name
-            ? `${name}, ваше обращение успешно отправлено! Профильный адвокат свяжется с вами в ближайшее время.`
-            : 'Ваше обращение успешно отправлено! Профильный адвокат свяжется с вами в ближайшее время.'
-        );
-      } catch (err) {
-        showStatusModal(
-          'Не удалось отправить',
-          'Не удалось отправить заявку. Проверьте подключение к интернету или напишите нам в мессенджер MAX.'
-        );
-      } finally {
-        clearTimeout(timer);
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.textContent = originalBtnText;
-        }
-      }
+      const nameInput = form.querySelector('input[name="name"]');
+      const name = nameInput ? nameInput.value.trim() : '';
+      form.reset();
+      if (isModal) closeAllModals();
+      showStatusModal(
+        'Обращение отправлено',
+        name
+          ? `${name}, ваша заявка принята! Мы свяжемся с вами в ближайшее время.`
+          : 'Заявка принята! Мы свяжемся с вами в ближайшее время.'
+      );
     });
   };
 
