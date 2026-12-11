@@ -1,4 +1,12 @@
+const EMAILJS_SERVICE_ID = 'service_v4v94nm';
+const EMAILJS_TEMPLATE_ID = 'template_9ti6sie';
+const EMAILJS_PUBLIC_KEY = '7r5iLBaeBNi_S7H3w';
+
 document.addEventListener('DOMContentLoaded', () => {
+  if (typeof emailjs !== 'undefined') {
+    emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+  }
+
   const header = document.getElementById('header');
 
   // Sticky header shadow on scroll
@@ -128,7 +136,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Centered Success Modal
+  // Centered Success / Status Modal
   const successModal = document.getElementById('successModal');
   const successModalTitle = document.getElementById('successModalTitle');
   const successModalText = document.getElementById('successModalText');
@@ -146,7 +154,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const handleFormSubmit = (form, isModal) => {
     if (!form) return;
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const phoneInput = form.querySelector('input[type="tel"]');
       if (phoneInput && !phonePattern.test(phoneInput.value.trim())) {
@@ -155,16 +163,56 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
 
-      const nameInput = form.querySelector('input[name="name"]');
-      const name = nameInput ? nameInput.value.trim() : '';
-      form.reset();
-      if (isModal) closeAllModals();
-      showStatusModal(
-        'Обращение отправлено',
-        name
-          ? `${name}, ваша заявка принята! Мы свяжемся с вами в ближайшее время.`
-          : 'Заявка принята! Мы свяжемся с вами в ближайшее время.'
-      );
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const originalBtnText = submitBtn ? submitBtn.textContent : '';
+      const rawData = new FormData(form);
+      const name = (rawData.get('name') || '').toString().trim();
+      const phone = (rawData.get('phone') || '').toString().trim();
+      const subject = (rawData.get('subject') || rawData.get('category') || 'Юридическая консультация').toString().trim();
+      const message = (rawData.get('message') || '').toString().trim();
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Отправка...';
+      }
+
+      try {
+        if (typeof emailjs === 'undefined') {
+          throw new Error('EmailJS SDK не загружен');
+        }
+
+        const sendPromise = emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+          topic: subject,
+          name,
+          phone,
+          message: message || 'Не указано',
+        });
+
+        const timeoutPromise = new Promise((_, reject) =>
+          setTimeout(() => reject(new Error('Таймаут отправки')), 12000)
+        );
+
+        await Promise.race([sendPromise, timeoutPromise]);
+
+        form.reset();
+        if (isModal) closeAllModals();
+        showStatusModal(
+          'Обращение отправлено',
+          name
+            ? `${name}, ваша заявка успешно отправлена! Профильный адвокат свяжется с вами в ближайшее время.`
+            : 'Ваше обращение успешно отправлено! Профильный адвокат свяжется с вами в ближайшее время.'
+        );
+      } catch (err) {
+        showStatusModal(
+          'Не удалось отправить',
+          'Не удалось отправить заявку. Проверьте подключение к интернету или напишите нам в мессенджер MAX.'
+        );
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalBtnText;
+        }
+      }
     });
   };
 
