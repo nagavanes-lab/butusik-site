@@ -1,6 +1,6 @@
 // Почта получателя и опциональный ключ Web3Forms (https://web3forms.com/)
 const CONTACT_EMAIL = 'etoje7up@yandex.ru';
-const WEB3FORMS_KEY = '';
+const WEB3FORMS_KEY = '9d29328b-0d67-4499-a126-af349fa88933';
 
 document.addEventListener('DOMContentLoaded', () => {
   const header = document.getElementById('header');
