@@ -50,6 +50,7 @@
 html {
   scroll-behavior: smooth;
   font-size: 16px;
+  touch-action: manipulation;
 }
 
 body {
@@ -60,6 +61,15 @@ body {
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
   max-width: 100%;
+  touch-action: manipulation;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  touch-action: manipulation;
 }
 
 img {
@@ -1450,6 +1460,10 @@ button {
 
   .contact-form-card {
     padding: 28px 24px;
+  }
+
+  .form-control {
+    font-size: 1rem;
   }
 
   .map-frame {
