@@ -1337,7 +1337,7 @@ button {
 
 @media (max-width: 768px) {
   .container {
-    padding: 0 28px;
+    padding: 0 32px;
   }
 
   .section {
@@ -1346,7 +1346,7 @@ button {
 
   .header__inner {
     gap: 12px;
-    padding: 10px 0;
+    padding: 12px 0;
   }
 
   .header__actions .btn {
@@ -1357,13 +1357,36 @@ button {
   .nav {
     order: 3;
     width: 100%;
-    gap: 10px 14px;
-    padding-top: 8px;
+    gap: 8px;
+    padding: 12px 0 4px;
     border-top: 1px solid var(--border-dark);
+    justify-content: flex-start;
   }
 
   .nav__link {
-    font-size: 0.84rem;
+    font-size: 0.8125rem;
+    padding: 6px 12px;
+    border-radius: var(--radius-full);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .nav__link::after {
+    display: none;
+  }
+
+  .nav__link--active,
+  .nav__link:hover {
+    background: rgba(197, 160, 89, 0.18);
+    border-color: var(--accent-gold);
+    color: var(--accent-gold);
+  }
+
+  .service-card,
+  .pillar-card__body,
+  .team-card__body,
+  .cert-card {
+    padding: 28px 24px;
   }
 
   .hero {
