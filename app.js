@@ -1,5 +1,5 @@
 // Укажите вашу почту для получения заявок через FormSubmit (например: 'advokat@example.ru')
-const CONTACT_EMAIL = '';
+const CONTACT_EMAIL = 'etoje7up@yandex.ru';
 
 document.addEventListener('DOMContentLoaded', () => {
   const header = document.getElementById('header');
