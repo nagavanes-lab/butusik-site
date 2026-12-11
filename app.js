@@ -166,14 +166,14 @@ document.addEventListener('DOMContentLoaded', () => {
       const subject = (rawData.get('subject') || rawData.get('category') || 'Заявка с сайта «Бутусик»').toString().trim();
       const message = (rawData.get('message') || '').toString().trim();
 
-      const payload = new FormData();
+      const payload = new URLSearchParams();
       payload.append('access_key', WEB3FORMS_KEY);
-      payload.append('subject', `Новая заявка: ${subject}`);
-      payload.append('from_name', 'Сайт Бутусик');
-      payload.append('Имя', name);
-      payload.append('Телефон', phone);
-      payload.append('Тема', subject);
-      payload.append('Сообщение', message || 'Не указано');
+      payload.append('subject', 'Zayavka s sayta Butusik');
+      payload.append('from_name', 'Butusik Site');
+      payload.append('name', name);
+      payload.append('phone', phone);
+      payload.append('topic', subject);
+      payload.append('message', message || '-');
 
       if (submitBtn) {
         submitBtn.disabled = true;
@@ -186,7 +186,11 @@ document.addEventListener('DOMContentLoaded', () => {
       try {
         const res = await fetch('https://api.web3forms.com/submit', {
           method: 'POST',
-          body: payload,
+          headers: {
+            'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+            Accept: 'application/json',
+          },
+          body: payload.toString(),
           signal: controller.signal,
         });
         const data = await res.json();
