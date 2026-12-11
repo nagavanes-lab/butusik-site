@@ -1,12 +1,6 @@
-const EMAILJS_SERVICE_ID = 'service_v4v94nm';
-const EMAILJS_TEMPLATE_ID = 'template_9ti6sie';
-const EMAILJS_PUBLIC_KEY = '7r5iLBaeBNi_S7H3w';
+const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxqZ0m2hxymBcA-FXxgqvf3BZxTnB_A677pQA5se2ZaWiVtPWovQ-_ouSAPBL83ts3w/exec';
 
 document.addEventListener('DOMContentLoaded', () => {
-  if (typeof emailjs !== 'undefined') {
-    emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
-  }
-
   const header = document.getElementById('header');
 
   // Sticky header shadow on scroll
@@ -171,28 +165,34 @@ document.addEventListener('DOMContentLoaded', () => {
       const subject = (rawData.get('subject') || rawData.get('category') || 'Юридическая консультация').toString().trim();
       const message = (rawData.get('message') || '').toString().trim();
 
+      const payload = new URLSearchParams();
+      payload.append('topic', subject);
+      payload.append('name', name);
+      payload.append('phone', phone);
+      payload.append('message', message || 'Не указано');
+
       if (submitBtn) {
         submitBtn.disabled = true;
         submitBtn.textContent = 'Отправка...';
       }
 
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 12000);
+
       try {
-        if (typeof emailjs === 'undefined') {
-          throw new Error('EmailJS SDK не загружен');
-        }
-
-        const sendPromise = emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
-          topic: subject,
-          name,
-          phone,
-          message: message || 'Не указано',
+        const res = await fetch(GOOGLE_SCRIPT_URL, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+          },
+          body: payload.toString(),
+          signal: controller.signal,
         });
+        const data = await res.json();
 
-        const timeoutPromise = new Promise((_, reject) =>
-          setTimeout(() => reject(new Error('Таймаут отправки')), 12000)
-        );
-
-        await Promise.race([sendPromise, timeoutPromise]);
+        if (!res.ok || !data.success) {
+          throw new Error(data.error || 'Ошибка отправки');
+        }
 
         form.reset();
         if (isModal) closeAllModals();
@@ -200,7 +200,7 @@ document.addEventListener('DOMContentLoaded', () => {
           'Обращение отправлено',
           name
             ? `${name}, ваша заявка успешно отправлена! Профильный адвокат свяжется с вами в ближайшее время.`
-            : 'Ваше обращение успешно отправлено! Профильный адвокат свяжется с вами в ближайшее время.'
+            : 'Ваше обращение успешно отправлена! Профильный адвокат свяжется с вами в ближайшее время.'
         );
       } catch (err) {
         showStatusModal(
@@ -208,6 +208,7 @@ document.addEventListener('DOMContentLoaded', () => {
           'Не удалось отправить заявку. Проверьте подключение к интернету или напишите нам в мессенджер MAX.'
         );
       } finally {
+        clearTimeout(timer);
         if (submitBtn) {
           submitBtn.disabled = false;
           submitBtn.textContent = originalBtnText;
