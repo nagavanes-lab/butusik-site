@@ -1,3 +1,6 @@
+// Укажите вашу почту для получения заявок через FormSubmit (например: 'advokat@example.ru')
+const CONTACT_EMAIL = '';
+
 document.addEventListener('DOMContentLoaded', () => {
   const header = document.getElementById('header');
 
@@ -71,7 +74,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Floating Messenger Widget (WhatsApp, Telegram, MAX)
+  // Floating Messenger Widget (MAX)
   const messengerFab = document.getElementById('messengerFab');
   const messengerMenu = document.getElementById('messengerMenu');
 
@@ -119,7 +122,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Toast & Form Submission
+  // Toast & Form Submission (Email via FormSubmit)
   const toast = document.getElementById('toast');
   const toastText = document.getElementById('toastText');
   let toastTimer = null;
@@ -130,14 +133,14 @@ document.addEventListener('DOMContentLoaded', () => {
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => {
       toast.classList.remove('is-visible');
-    }, 4500);
+    }, 5000);
   };
 
   const phonePattern = /^\+7-\d{3}-\d{3}-\d{2}-\d{2}$/;
 
   const handleFormSubmit = (form, isModal) => {
     if (!form) return;
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const phoneInput = form.querySelector('input[type="tel"]');
       if (phoneInput && !phonePattern.test(phoneInput.value.trim())) {
@@ -146,17 +149,61 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
 
-      const nameInput = form.querySelector('input[name="name"]');
-      const name = nameInput ? nameInput.value.trim() : '';
-      form.reset();
-      if (isModal) {
-        closeAllModals();
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const originalBtnText = submitBtn ? submitBtn.textContent : '';
+      const formData = new FormData(form);
+      const name = (formData.get('name') || '').toString().trim();
+      const phone = (formData.get('phone') || '').toString().trim();
+      const subject = (formData.get('subject') || formData.get('category') || 'Заявка с сайта «Бутусик»').toString().trim();
+      const message = (formData.get('message') || '').toString().trim();
+
+      if (!CONTACT_EMAIL) {
+        showToast('Почта получателя ещё не указана в настройках сайта (CONTACT_EMAIL).');
+        return;
       }
-      showToast(
-        name
-          ? `${name}, ваша заявка принята! Мы свяжемся с вами в ближайшее время.`
-          : 'Заявка принята! Мы свяжемся с вами в ближайшее время.'
-      );
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Отправка...';
+      }
+
+      try {
+        const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(CONTACT_EMAIL)}`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            _subject: `Новая заявка: ${subject}`,
+            Имя: name,
+            Телефон: phone,
+            Тема: subject,
+            Сообщение: message || 'Не указано',
+          }),
+        });
+
+        if (!res.ok) {
+          throw new Error('Ошибка отправки');
+        }
+
+        form.reset();
+        if (isModal) {
+          closeAllModals();
+        }
+        showToast(
+          name
+            ? `${name}, ваша заявка отправлена! Мы свяжемся с вами в ближайшее время.`
+            : 'Заявка отправлена на почту! Мы свяжемся с вами в ближайшее время.'
+        );
+      } catch (err) {
+        showToast('Не удалось отправить заявку. Попробуйте ещё раз чуть позже.');
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalBtnText;
+        }
+      }
     });
   };
 
