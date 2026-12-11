@@ -131,18 +131,18 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Toast & Form Submission (Web3Forms FormData, no mailto)
-  const toast = document.getElementById('toast');
-  const toastText = document.getElementById('toastText');
-  let toastTimer = null;
+  // Centered Success / Status Modal
+  const successModal = document.getElementById('successModal');
+  const successModalTitle = document.getElementById('successModalTitle');
+  const successModalText = document.getElementById('successModalText');
 
-  const showToast = (message) => {
-    toastText.textContent = message;
-    toast.classList.add('is-visible');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-      toast.classList.remove('is-visible');
-    }, 5500);
+  const showStatusModal = (title, message) => {
+    closeAllModals();
+    if (successModalTitle) successModalTitle.textContent = title;
+    if (successModalText) successModalText.textContent = message;
+    if (successModal) {
+      successModal.classList.add('is-open');
+    }
   };
 
   const phonePattern = /^\+7-\d{3}-\d{3}-\d{2}-\d{2}$/;
@@ -201,13 +201,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
         form.reset();
         if (isModal) closeAllModals();
-        showToast(
+        showStatusModal(
+          'Обращение отправлено',
           name
-            ? `${name}, ваша заявка отправлена! Мы свяжемся с вами в ближайшее время.`
-            : 'Заявка отправлена! Мы свяжемся с вами в ближайшее время.'
+            ? `${name}, ваше обращение успешно отправлено! Профильный адвокат свяжется с вами в ближайшее время.`
+            : 'Ваше обращение успешно отправлено! Профильный адвокат свяжется с вами в ближайшее время.'
         );
       } catch (err) {
-        showToast('Не удалось отправить заявку. Проверьте интернет/VPN или напишите в MAX.');
+        showStatusModal(
+          'Не удалось отправить',
+          'Не удалось отправить заявку. Проверьте подключение к интернету или напишите нам в мессенджер MAX.'
+        );
       } finally {
         clearTimeout(timer);
         if (submitBtn) {
