@@ -1109,12 +1109,21 @@ button {
 .modal__dialog {
   position: relative;
   width: 100%;
-  max-width: 480px;
+  max-width: 620px;
+  max-height: 90vh;
+  overflow-y: auto;
   background: var(--bg-white);
   border-radius: var(--radius-lg);
-  padding: 36px;
+  padding: 32px 28px;
   box-shadow: var(--shadow-lg);
   animation: fadeIn 0.2s ease;
+}
+
+.yandex-form-frame {
+  display: block;
+  width: 100%;
+  min-height: 460px;
+  border: 0;
 }
 
 .modal__close {

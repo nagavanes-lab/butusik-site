@@ -179,49 +179,22 @@
     </div>
   </footer>
 
-  <!-- Callback Modal -->
+  <!-- Callback Modal (Yandex Forms) -->
   <div class="modal" id="callbackModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal__dialog">
       <button type="button" class="modal__close" data-close-modal aria-label="Закрыть окно">✕</button>
       <h3 id="modalTitle" style="font-family: var(--font-serif); font-size: 1.875rem; margin-bottom: 6px;">Обратная связь</h3>
-      <p style="color: var(--text-secondary); font-size: 0.9375rem; margin-bottom: 22px;">
+      <p style="color: var(--text-secondary); font-size: 0.9375rem; margin-bottom: 18px;">
         Оставьте контактные данные — профильный адвокат свяжется с вами для конфиденциальной консультации.
       </p>
-      <form id="modalCallbackForm">
-        <div class="form-group">
-          <label for="modalSubject">Тема обращения</label>
-          <select id="modalSubject" name="subject" class="form-control">
-            <option value="Юридическая консультация">Юридическая консультация</option>
-            <option value="Уголовные дела">Уголовные дела</option>
-            <option value="Арбитражные споры">Арбитражные споры</option>
-            <option value="Гражданские дела">Гражданские дела</option>
-            <option value="Административные дела">Административные дела</option>
-            <option value="Защита в суде">Защита в суде</option>
-            <option value="Составление договоров">Составление договоров</option>
-            <option value="Взыскание выплат">Взыскание выплат</option>
-            <option value="Нестандартный юридический вопрос">Нестандартный юридический вопрос</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label for="modalName">Ваше имя</label>
-          <input type="text" id="modalName" name="name" class="form-control" placeholder="Как к вам обращаться" required />
-        </div>
-        <div class="form-group">
-          <label for="modalPhone">Телефон</label>
-          <input
-            type="tel"
-            id="modalPhone"
-            name="phone"
-            class="form-control"
-            placeholder="+7-999-999-99-99"
-            pattern="\+7-\d{3}-\d{3}-\d{2}-\d{2}"
-            maxlength="16"
-            inputmode="numeric"
-            required
-          />
-        </div>
-        <button type="submit" class="btn btn--primary" style="width: 100%;">Отправить</button>
-      </form>
+      <script src="https://forms.yandex.ru/_static/embed.js"></script>
+      <iframe
+        class="yandex-form-frame"
+        src="https://forms.yandex.ru/u/6b1c02362c4f8955204ba828?iframe=1"
+        frameborder="0"
+        name="ya-form-6b1c02362c4f8955204ba828"
+        title="Форма обратной связи — Бутусик"
+      ></iframe>
     </div>
   </div>
 
