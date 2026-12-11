@@ -51,78 +51,39 @@
     <section class="page-hero">
       <div class="container">
         <span class="eyebrow">Связь с коллегией</span>
-        <h1 class="page-hero__title">Контакты и обратная связь</h1>
+        <h1 class="page-hero__title">Контакты</h1>
         <p class="page-hero__subtitle">
-          Контактные данные очищены. Воспользуйтесь формой обратной связи — профильный адвокат свяжется с вами для конфиденциальной консультации.
+          Актуальные телефоны, адрес офиса и электронная почта будут добавлены в ближайшее время.
         </p>
       </div>
     </section>
 
     <section class="section section--dark">
       <div class="container">
-        <div class="contacts-grid">
-          <div>
-            <h2 class="section-title">Обращение к адвокату</h2>
-            <p class="section-subtitle">
-              Оставьте ваш номер телефона через форму справа или откройте всплывающее окно обратной связи.
-            </p>
-
-            <div class="phones-list">
-              <div class="phone-card">
-                <span class="phone-card__num">Обратная связь по телефону</span>
-                <button type="button" class="btn btn--primary btn--sm" data-open-modal="callback">
-                  Оставить номер
-                </button>
-              </div>
-            </div>
-
-            <div class="eyebrow" style="margin-top: 24px;">Регион</div>
-            <div class="regions-chips">
-              <span class="region-chip">Республика Марий Эл (Йошкар-Ола)</span>
+        <div class="phones-list" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-top: 0;">
+          <div class="phone-card">
+            <div>
+              <div class="phone-card__label">Телефоны</div>
+              <div class="phone-card__num" style="font-size: 1.05rem; margin-top: 4px;">Будут добавлены позже</div>
             </div>
           </div>
-
-          <div class="contact-form-card">
-            <h3>Обратная связь</h3>
-            <p>Оставьте контактные данные — профильный адвокат свяжется с вами для конфиденциальной консультации.</p>
-            <form id="inlineCallbackForm">
-              <div class="form-group">
-                <label for="inlineName">Ваше имя</label>
-                <input type="text" id="inlineName" name="name" class="form-control" placeholder="Например, Александр" required />
-              </div>
-              <div class="form-group">
-                <label for="inlinePhone">Телефон</label>
-                <input
-                  type="tel"
-                  id="inlinePhone"
-                  name="phone"
-                  class="form-control"
-                  placeholder="+7-999-999-99-99"
-                  pattern="\+7-\d{3}-\d{3}-\d{2}-\d{2}"
-                  maxlength="16"
-                  inputmode="numeric"
-                  required
-                />
-              </div>
-              <div class="form-group">
-                <label for="inlineCategory">Категория дела</label>
-                <select id="inlineCategory" name="category" class="form-control">
-                  <option value="Уголовные дела">Уголовные дела</option>
-                  <option value="Арбитраж">Арбитраж</option>
-                  <option value="Гражданские дела">Гражданские дела</option>
-                  <option value="Административные дела">Административные дела</option>
-                  <option value="Прочие дела">Прочие дела</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label for="inlineMessage">Краткое описание ситуации</label>
-                <textarea id="inlineMessage" name="message" class="form-control" placeholder="Опишите ваш вопрос в двух словах (необязательно)"></textarea>
-              </div>
-              <button type="submit" class="btn btn--primary" style="width: 100%;">
-                Отправить заявку
-              </button>
-            </form>
+          <div class="phone-card">
+            <div>
+              <div class="phone-card__label">Электронная почта</div>
+              <div class="phone-card__num" style="font-size: 1.05rem; margin-top: 4px;">Будет добавлена позже</div>
+            </div>
           </div>
+          <div class="phone-card">
+            <div>
+              <div class="phone-card__label">Адрес офиса</div>
+              <div class="phone-card__num" style="font-size: 1.05rem; margin-top: 4px;">Республика Марий Эл, г. Йошкар-Ола</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="eyebrow" style="margin-top: 28px;">Регион</div>
+        <div class="regions-chips">
+          <span class="region-chip">Республика Марий Эл (Йошкар-Ола)</span>
         </div>
 
         <div class="map-wrapper">
