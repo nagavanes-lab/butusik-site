@@ -145,6 +145,107 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   const phonePattern = /^\+7-\d{3}-\d{3}-\d{2}-\d{2}$/;
+  const MAX_TOTAL_BYTES = 10 * 1024 * 1024;
+  let selectedFiles = [];
+
+  const fileInput = document.getElementById('modalFiles');
+  const fileListEl = document.getElementById('fileList');
+  const fileDropZone = document.getElementById('fileDropZone');
+
+  const formatFileSize = (bytes) => {
+    if (bytes < 1024) return `${bytes} Б`;
+    if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} КБ`;
+    return `${(bytes / (1024 * 1024)).toFixed(1)} МБ`;
+  };
+
+  const renderFileList = () => {
+    if (!fileListEl) return;
+    fileListEl.innerHTML = '';
+    selectedFiles.forEach((file, idx) => {
+      const chip = document.createElement('span');
+      chip.className = 'file-chip';
+
+      const nameSpan = document.createElement('span');
+      nameSpan.className = 'file-chip__name';
+      nameSpan.textContent = `${file.name} (${formatFileSize(file.size)})`;
+
+      const removeBtn = document.createElement('button');
+      removeBtn.type = 'button';
+      removeBtn.className = 'file-chip__remove';
+      removeBtn.setAttribute('aria-label', `Удалить ${file.name}`);
+      removeBtn.textContent = '×';
+      removeBtn.addEventListener('click', () => {
+        selectedFiles.splice(idx, 1);
+        renderFileList();
+      });
+
+      chip.appendChild(nameSpan);
+      chip.appendChild(removeBtn);
+      fileListEl.appendChild(chip);
+    });
+  };
+
+  const addFiles = (files) => {
+    const incoming = Array.from(files || []);
+    if (!incoming.length) return;
+    const next = [...selectedFiles];
+    for (const f of incoming) {
+      if (!next.some((item) => item.name === f.name && item.size === f.size)) {
+        next.push(f);
+      }
+    }
+    const totalBytes = next.reduce((sum, f) => sum + f.size, 0);
+    if (totalBytes > MAX_TOTAL_BYTES) {
+      showStatusModal(
+        'Слишком большой размер',
+        'Суммарный размер прикреплённых файлов не должен превышать 10 МБ.'
+      );
+      return;
+    }
+    selectedFiles = next;
+    renderFileList();
+  };
+
+  if (fileInput) {
+    fileInput.addEventListener('change', () => {
+      addFiles(fileInput.files);
+      fileInput.value = '';
+    });
+  }
+
+  if (fileDropZone) {
+    ['dragenter', 'dragover'].forEach((evt) => {
+      fileDropZone.addEventListener(evt, (e) => {
+        e.preventDefault();
+        fileDropZone.classList.add('is-dragover');
+      });
+    });
+    ['dragleave', 'drop'].forEach((evt) => {
+      fileDropZone.addEventListener(evt, (e) => {
+        e.preventDefault();
+        fileDropZone.classList.remove('is-dragover');
+      });
+    });
+    fileDropZone.addEventListener('drop', (e) => {
+      addFiles(e.dataTransfer?.files);
+    });
+  }
+
+  const readFileAsBase64 = (file) =>
+    new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const result = (reader.result || '').toString();
+        const base64 = result.includes(',') ? result.split(',')[1] : result;
+        resolve({
+          name: file.name,
+          type: file.type || 'application/octet-stream',
+          data: base64,
+        });
+      };
+      reader.onerror = () => reject(new Error(`Не удалось прочитать файл ${file.name}`));
+      reader.readAsDataURL(file);
+    });
 
   const handleFormSubmit = (form, isModal) => {
     if (!form) return;
@@ -165,21 +266,27 @@ document.addEventListener('DOMContentLoaded', () => {
       const subject = (rawData.get('subject') || rawData.get('category') || 'Юридическая консультация').toString().trim();
       const message = (rawData.get('message') || '').toString().trim();
 
-      const payload = new URLSearchParams();
-      payload.append('topic', subject);
-      payload.append('name', name);
-      payload.append('phone', phone);
-      payload.append('message', message || 'Не указано');
-
       if (submitBtn) {
         submitBtn.disabled = true;
-        submitBtn.textContent = 'Отправка...';
+        submitBtn.textContent = selectedFiles.length ? 'Загрузка файлов...' : 'Отправка...';
       }
 
       const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 12000);
+      const timeoutMs = selectedFiles.length ? 25000 : 12000;
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
 
       try {
+        const payload = new URLSearchParams();
+        payload.append('topic', subject);
+        payload.append('name', name);
+        payload.append('phone', phone);
+        payload.append('message', message || 'Не указано');
+
+        if (isModal && selectedFiles.length > 0) {
+          const encodedFiles = await Promise.all(selectedFiles.map(readFileAsBase64));
+          payload.append('files', JSON.stringify(encodedFiles));
+        }
+
         const res = await fetch(GOOGLE_SCRIPT_URL, {
           method: 'POST',
           headers: {
@@ -195,7 +302,11 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         form.reset();
-        if (isModal) closeAllModals();
+        if (isModal) {
+          selectedFiles = [];
+          renderFileList();
+          closeAllModals();
+        }
         showStatusModal(
           'Обращение отправлено',
           name

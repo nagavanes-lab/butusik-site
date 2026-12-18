@@ -1281,6 +1281,79 @@ textarea.form-control {
   place-items: center;
 }
 
+.file-upload {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 14px 16px;
+  border: 1px dashed rgba(38, 25, 19, 0.28);
+  background: var(--bg-alabaster);
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color var(--transition), background-color var(--transition);
+}
+
+.file-upload:hover,
+.file-upload.is-dragover {
+  border-color: var(--bg-espresso);
+  background: #ffffff;
+}
+
+.file-upload input[type="file"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.file-upload__hint {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  opacity: 0.8;
+}
+
+.file-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.file-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  background: var(--bg-alabaster);
+  border: 1px solid rgba(38, 25, 19, 0.16);
+  font-size: 0.8125rem;
+  color: var(--text-primary);
+  max-width: 100%;
+}
+
+.file-chip__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 220px;
+}
+
+.file-chip__remove {
+  color: var(--text-secondary);
+  font-weight: 700;
+  line-height: 1;
+  padding: 0 2px;
+}
+
+.file-chip__remove:hover {
+  color: var(--bg-espresso);
+}
+
 .toast {
   position: fixed;
   bottom: 24px;
