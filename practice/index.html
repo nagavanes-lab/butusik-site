@@ -8,7 +8,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css" />
 </head>
 <body>
@@ -17,14 +17,11 @@
   <header class="header" id="header">
     <div class="container header__inner">
       <a href="../" class="logo" aria-label="Бутусик — на главную">
-        <span class="logo__mark" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 3v18M3 7h18M5 7l-2 7h4l-2-7zm14 0l-2 7h4l-2-7zM8 21h8"/>
-          </svg>
-        </span>
-        <span class="logo__text">
-          <span class="logo__title">Бутусик</span>
-          <span class="logo__subtitle">Коллегия адвокатов</span>
+        <span class="logo__wordmark">Бутусик</span>
+        <span class="logo__divider" aria-hidden="true"></span>
+        <span class="logo__sub">
+          <span>Коллегия</span>
+          <span>адвокатов</span>
         </span>
       </a>
 
@@ -39,7 +36,7 @@
       </nav>
 
       <div class="header__actions">
-        <button type="button" class="btn btn--primary btn--sm" data-open-modal="callback">
+        <button type="button" class="header__contact-link" data-open-modal="callback">
           Обратная связь
         </button>
       </div>
@@ -175,9 +172,43 @@
   </main>
 
   <footer class="footer">
-    <div class="container footer__inner">
-      <div>© 2026 Коллегия адвокатов «Бутусик».</div>
-      <div>Конфиденциальность · Адвокатская тайна · Защита прав доверителей</div>
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__col">
+          <div>
+            <div class="footer__brand">Бутусик <span class="footer__brand-sep">/</span> Адвокаты</div>
+            <div class="footer__brand-sub">Коллегия адвокатов</div>
+          </div>
+          <div class="footer__muted">© 2026 Коллегия адвокатов «Бутусик». Все права защищены.</div>
+        </div>
+
+        <div class="footer__col">
+          <div>
+            <div class="footer__label">Адрес:</div>
+            <div class="footer__muted">Республика Марий Эл,<br />г. Йошкар-Ола</div>
+          </div>
+          <div class="footer__muted">Конфиденциальность · Адвокатская тайна · <span style="white-space: nowrap;">ФЗ № 63&#8209;ФЗ</span></div>
+        </div>
+
+        <div class="footer__col">
+          <div class="footer__contacts-row">
+            <div>
+              <div class="footer__label">Телефон:</div>
+              <div class="footer__muted">Будет добавлен позже</div>
+            </div>
+            <div>
+              <div class="footer__label">Почта:</div>
+              <div class="footer__muted">Будет добавлена позже</div>
+            </div>
+          </div>
+          <div class="footer__badges">
+            <span class="footer__badge">ФЗ № 63-ФЗ</span>
+            <span class="footer__badge">20+ лет</span>
+            <span class="footer__badge">ВС РФ</span>
+            <span class="footer__badge">Марий Эл</span>
+          </div>
+        </div>
+      </div>
     </div>
   </footer>
 
@@ -185,8 +216,9 @@
   <div class="modal" id="callbackModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal__dialog">
       <button type="button" class="modal__close" data-close-modal aria-label="Закрыть окно">✕</button>
-      <h3 id="modalTitle" style="font-family: var(--font-serif); font-size: 1.875rem; margin-bottom: 6px;">Обратная связь</h3>
-      <p style="color: var(--text-secondary); font-size: 0.9375rem; margin-bottom: 22px;">
+      <span class="eyebrow">Конфиденциально</span>
+      <h3 id="modalTitle" class="modal__title">Обратная связь</h3>
+      <p class="modal__subtitle">
         Оставьте контактные данные — профильный адвокат свяжется с вами для конфиденциальной консультации.
       </p>
       <form id="modalCallbackForm">
@@ -235,11 +267,11 @@
   <div class="modal" id="successModal" role="dialog" aria-modal="true" aria-labelledby="successModalTitle">
     <div class="modal__dialog" style="max-width: 440px; text-align: center;">
       <button type="button" class="modal__close" data-close-modal aria-label="Закрыть окно">✕</button>
-      <div style="width: 56px; height: 56px; margin: 0 auto 16px; border-radius: 50%; background: rgba(197, 160, 89, 0.14); color: #a6823f; display: grid; place-items: center;">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      <div class="modal__status-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
       </div>
-      <h3 id="successModalTitle" style="font-family: var(--font-serif); font-size: 1.75rem; margin-bottom: 10px;">Обращение отправлено</h3>
-      <p id="successModalText" style="color: var(--text-secondary); font-size: 0.96875rem; line-height: 1.6; margin-bottom: 24px;">
+      <h3 id="successModalTitle" class="modal__title">Обращение отправлено</h3>
+      <p id="successModalText" class="modal__subtitle">
         Ваше обращение успешно отправлено. Профильный адвокат свяжется с вами в ближайшее время.
       </p>
       <button type="button" class="btn btn--primary" data-close-modal style="width: 100%;">ОК</button>
@@ -268,7 +300,7 @@
 
   <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c5a059" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff9e3" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
     <span id="toastText">Заявка принята! Мы свяжемся с вами в ближайшее время.</span>
   </div>
 
