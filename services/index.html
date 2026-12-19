@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Защита в суде, составление договоров, взыскание выплат." />
+  <meta name="description" content="Защита в суде и составление договоров любой сложности." />
   <title>Услуги — Коллегия адвокатов «Бутусик»</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -57,7 +57,7 @@
 
     <section class="section section--white">
       <div class="container">
-        <div class="services-grid">
+        <div class="services-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
           <article class="service-card">
             <div class="service-card__icon" aria-hidden="true">
               <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -66,7 +66,7 @@
             </div>
             <h2 class="service-card__title">Защита в суде</h2>
             <p class="service-card__desc">
-              Квалифицированная защита и представительство в судах общей юрисдикции и арбитражных судах любых инстанций — от первой инстанции до Верховного Суда РФ.
+              Квалифицированная защита и представительство в судах общей юрисдикции любых инстанций — от первой инстанции до Верховного Суда РФ.
             </p>
             <button type="button" class="service-card__link" data-open-modal="callback" data-subject="Защита в суде">
               Обсудить дело <span>→</span>
@@ -81,25 +81,10 @@
             </div>
             <h2 class="service-card__title">Составление договоров</h2>
             <p class="service-card__desc">
-              Правовая экспертиза и разработка договоров любой сложности, сопровождение сделок с недвижимостью, корпоративных соглашений и минимизация рисков.
+              Правовая экспертиза и разработка договоров любой сложности, сопровождение сделок с недвижимостью и минимизация правовых рисков.
             </p>
             <button type="button" class="service-card__link" data-open-modal="callback" data-subject="Составление договоров">
               Заказать экспертизу <span>→</span>
-            </button>
-          </article>
-
-          <article class="service-card">
-            <div class="service-card__icon" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/>
-              </svg>
-            </div>
-            <h2 class="service-card__title">Взыскание выплат</h2>
-            <p class="service-card__desc">
-              Взыскание страховых, налоговых выплат и задолженности, а также полное возмещение судебных расходов и затрат на оплату услуг адвоката с проигравшей стороны.
-            </p>
-            <button type="button" class="service-card__link" data-open-modal="callback" data-subject="Взыскание выплат">
-              Оценить перспективы <span>→</span>
             </button>
           </article>
         </div>
@@ -164,12 +149,10 @@
           <select id="modalSubject" name="subject" class="form-control">
             <option value="Юридическая консультация">Юридическая консультация</option>
             <option value="Уголовные дела">Уголовные дела</option>
-            <option value="Арбитражные споры">Арбитражные споры</option>
             <option value="Гражданские дела">Гражданские дела</option>
             <option value="Административные дела">Административные дела</option>
             <option value="Защита в суде">Защита в суде</option>
             <option value="Составление договоров">Составление договоров</option>
-            <option value="Взыскание выплат">Взыскание выплат</option>
             <option value="Нестандартный юридический вопрос">Нестандартный юридический вопрос</option>
           </select>
         </div>
