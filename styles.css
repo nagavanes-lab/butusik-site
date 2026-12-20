@@ -1149,8 +1149,8 @@ textarea.form-control {
 }
 
 .contact-person-card {
-  background: var(--bg-espresso-elevated, rgba(255, 255, 255, 0.04));
-  border: 1px solid var(--border-dark);
+  background: var(--bg-white);
+  border: 1px solid var(--border-light);
   border-left: 3px solid var(--accent-bronze);
   padding: 24px;
 }
@@ -1160,7 +1160,7 @@ textarea.form-control {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: var(--accent-cream);
+  color: var(--accent-bronze);
   margin-bottom: 6px;
 }
 
@@ -1168,14 +1168,14 @@ textarea.form-control {
   font-family: var(--font-display);
   font-size: 1.45rem;
   font-weight: 600;
-  color: var(--text-on-dark);
+  color: #111111;
   margin-bottom: 8px;
 }
 
 .contact-person-card__meta {
-  font-size: 0.9rem;
-  color: var(--text-on-dark-muted);
-  margin-bottom: 12px;
+  font-size: 0.9375rem;
+  color: #1f1f1f;
+  margin-bottom: 14px;
   line-height: 1.55;
 }
 
@@ -1183,11 +1183,12 @@ textarea.form-control {
   display: inline-block;
   font-size: 1.15rem;
   font-weight: 600;
-  color: var(--accent-cream);
+  color: #111111;
   letter-spacing: 0.02em;
 }
 
 .contact-person-card__phone:hover {
+  color: var(--accent-bronze);
   text-decoration: underline;
 }
 
