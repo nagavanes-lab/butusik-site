@@ -262,11 +262,12 @@ button {
 }
 
 .logo__wordmark {
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   line-height: 1;
+  white-space: nowrap;
 }
 
 .logo__divider {
@@ -398,12 +399,12 @@ button {
 
 .hero__wordmark {
   color: var(--accent-cream);
-  font-size: clamp(2.5rem, 6.2vw, 4.85rem);
+  font-size: clamp(1.85rem, 3.6vw, 2.95rem);
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  line-height: 1.02;
-  margin-bottom: 18px;
+  line-height: 1.08;
+  margin-bottom: 14px;
 }
 
 .hero__wordmark-sep {
