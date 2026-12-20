@@ -330,4 +330,49 @@ document.addEventListener('DOMContentLoaded', () => {
 
   handleFormSubmit(document.getElementById('inlineCallbackForm'), false);
   handleFormSubmit(document.getElementById('modalCallbackForm'), true);
+
+  // Fullscreen Photo Lightbox
+  const zoomableImages = document.querySelectorAll('.team-card__photo img');
+  if (zoomableImages.length > 0) {
+    const lightbox = document.createElement('div');
+    lightbox.className = 'lightbox';
+    lightbox.id = 'photoLightbox';
+    lightbox.setAttribute('role', 'dialog');
+    lightbox.setAttribute('aria-modal', 'true');
+    lightbox.innerHTML = `
+      <button type="button" class="lightbox__close" aria-label="Закрыть фото">✕</button>
+      <img class="lightbox__img" src="" alt="" />
+      <div class="lightbox__caption"></div>
+    `;
+    document.body.appendChild(lightbox);
+
+    const lbImg = lightbox.querySelector('.lightbox__img');
+    const lbCaption = lightbox.querySelector('.lightbox__caption');
+    const lbClose = lightbox.querySelector('.lightbox__close');
+
+    const closeLightbox = () => {
+      lightbox.classList.remove('is-open');
+      document.body.style.overflow = '';
+    };
+
+    zoomableImages.forEach((img) => {
+      img.addEventListener('click', () => {
+        lbImg.src = img.currentSrc || img.src;
+        lbImg.alt = img.alt || '';
+        lbCaption.textContent = img.alt || '';
+        lightbox.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    lbClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lightbox.classList.contains('is-open')) {
+        closeLightbox();
+      }
+    });
+  }
 });
