@@ -1687,6 +1687,14 @@ textarea.form-control {
   background: var(--accent-bronze);
 }
 
+.messenger-item__logo {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  flex-shrink: 0;
+  display: block;
+}
+
 .messenger-fab {
   width: 56px;
   height: 56px;
