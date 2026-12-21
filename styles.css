@@ -1564,8 +1564,7 @@ textarea.form-control {
 }
 
 .rates-document td:last-child {
-  width: 220px;
-  white-space: nowrap;
+  width: 240px;
   font-weight: 600;
   color: var(--text-primary);
 }
