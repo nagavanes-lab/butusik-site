@@ -1,4 +1,4 @@
-const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxqZ0m2hxymBcA-FXxgqvf3BZxTnB_A677pQA5se2ZaWiVtPWovQ-_ouSAPBL83ts3w/exec';
+const FORM_ENDPOINT_URL = 'https://api.lz12.ru/send.php';
 
 document.addEventListener('DOMContentLoaded', () => {
   const header = document.getElementById('header');
@@ -287,7 +287,7 @@ document.addEventListener('DOMContentLoaded', () => {
           payload.append('files', JSON.stringify(encodedFiles));
         }
 
-        const res = await fetch(GOOGLE_SCRIPT_URL, {
+        const res = await fetch(FORM_ENDPOINT_URL, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
@@ -311,7 +311,7 @@ document.addEventListener('DOMContentLoaded', () => {
           'Обращение отправлено',
           name
             ? `${name}, ваша заявка успешно отправлена! Профильный адвокат свяжется с вами в ближайшее время.`
-            : 'Ваше обращение успешно отправлена! Профильный адвокат свяжется с вами в ближайшее время.'
+            : 'Ваше обращение успешно отправлено! Профильный адвокат свяжется с вами в ближайшее время.'
         );
       } catch (err) {
         showStatusModal(
