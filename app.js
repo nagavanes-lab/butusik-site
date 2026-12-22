@@ -2,6 +2,87 @@ const FORM_ENDPOINT_URL = 'https://api.lz12.ru/send.php';
 
 document.addEventListener('DOMContentLoaded', () => {
   const header = document.getElementById('header');
+  const mainNav = document.getElementById('mainNav');
+  const headerActions = header ? header.querySelector('.header__actions') : null;
+
+  // Mobile Burger Menu (injected cleanly across all pages)
+  if (header && mainNav && headerActions && !header.querySelector('.nav-toggle')) {
+    const toggleBtn = document.createElement('button');
+    toggleBtn.type = 'button';
+    toggleBtn.className = 'nav-toggle';
+    toggleBtn.setAttribute('aria-label', 'Открыть меню');
+    toggleBtn.setAttribute('aria-expanded', 'false');
+    toggleBtn.setAttribute('aria-controls', 'mainNav');
+    toggleBtn.innerHTML =
+      '<span class="nav-toggle__bar"></span><span class="nav-toggle__bar"></span><span class="nav-toggle__bar"></span>';
+    headerActions.appendChild(toggleBtn);
+
+    const closeMobileMenu = () => {
+      mainNav.classList.remove('is-open');
+      toggleBtn.classList.remove('is-open');
+      toggleBtn.setAttribute('aria-expanded', 'false');
+      toggleBtn.setAttribute('aria-label', 'Открыть меню');
+    };
+
+    toggleBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = !mainNav.classList.contains('is-open');
+      mainNav.classList.toggle('is-open', willOpen);
+      toggleBtn.classList.toggle('is-open', willOpen);
+      toggleBtn.setAttribute('aria-expanded', String(willOpen));
+      toggleBtn.setAttribute('aria-label', willOpen ? 'Закрыть меню' : 'Открыть меню');
+    });
+
+    mainNav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', closeMobileMenu);
+    });
+
+    document.addEventListener('click', (e) => {
+      if (mainNav.classList.contains('is-open') && !header.contains(e.target)) {
+        closeMobileMenu();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mainNav.classList.contains('is-open')) {
+        closeMobileMenu();
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 820 && mainNav.classList.contains('is-open')) {
+        closeMobileMenu();
+      }
+    });
+  }
+
+  // Mobile-friendly card labels for official fee rate tables (/services/)
+  document.querySelectorAll('.rates-document table').forEach((table) => {
+    const rows = Array.from(table.querySelectorAll('tr'));
+    if (rows.length < 2) return;
+    const headerCells = Array.from(rows[0].querySelectorAll('th, td')).map((cell) =>
+      cell.textContent.replace(/\s+/g, ' ').trim()
+    );
+    const colCount = headerCells.length;
+    if (colCount < 2) return;
+
+    rows.slice(1).forEach((row) => {
+      const cells = Array.from(row.querySelectorAll('td, th'));
+      cells.forEach((cell, idx) => {
+        if (idx === 0) {
+          cell.classList.add('rates-cell--desc');
+        } else {
+          cell.classList.add('rates-cell--price');
+          const rawLabel = headerCells[idx] || '';
+          if (rawLabel && rawLabel.toLowerCase() !== 'руб.' && rawLabel.toLowerCase() !== 'рублей') {
+            cell.setAttribute('data-label', rawLabel);
+          } else {
+            cell.setAttribute('data-label', 'Стоимость, руб.');
+          }
+        }
+      });
+    });
+  });
 
   // Sticky header shadow on scroll
   const onScroll = () => {
