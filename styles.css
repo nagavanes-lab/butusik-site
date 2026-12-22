@@ -1389,6 +1389,21 @@ textarea.form-control {
   gap: 8px;
 }
 
+.footer__copyright {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.footer__copyright-logo {
+  width: 18px;
+  height: 18px;
+  display: inline-block;
+  flex-shrink: 0;
+  color: var(--accent-cream);
+}
+
 .footer__policy-link {
   font-size: 0.84rem;
   color: rgba(255, 249, 227, 0.78);
