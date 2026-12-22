@@ -1193,16 +1193,42 @@ textarea.form-control {
   text-decoration: underline;
 }
 
+.contact-person-card__email {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.96875rem;
+  font-weight: 500;
+  color: #1f1f1f;
+}
+
+.contact-person-card__email:hover {
+  color: var(--accent-bronze);
+  text-decoration: underline;
+}
+
 .team-card__phone {
   display: inline-block;
   font-size: 1rem;
   font-weight: 600;
   color: var(--bg-espresso);
-  margin: 4px 0 14px;
+  margin: 4px 0 4px;
 }
 
 .team-card__phone:hover {
   color: var(--accent-bronze);
+}
+
+.team-card__email {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 14px;
+}
+
+.team-card__email:hover {
+  color: var(--accent-bronze);
+  text-decoration: underline;
 }
 
 @media (max-width: 900px) {
