@@ -298,8 +298,32 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  color: var(--bg-espresso);
+  color: var(--bg-espresso-dark);
   flex-shrink: 0;
+  transition: opacity var(--transition), transform var(--transition);
+}
+
+.logo:hover {
+  opacity: 0.86;
+}
+
+.logo__mark {
+  width: 44px;
+  height: 44px;
+  display: block;
+  flex-shrink: 0;
+}
+
+.hero__logo-mark {
+  width: 60px;
+  height: 60px;
+  display: block;
+}
+
+.footer__logo-mark {
+  width: 46px;
+  height: 46px;
+  display: block;
 }
 
 .logo__wordmark {
@@ -2047,6 +2071,16 @@ textarea.form-control {
   .logo__wordmark {
     font-size: 1.05rem;
     letter-spacing: 0.04em;
+  }
+
+  .logo__mark {
+    width: 38px;
+    height: 38px;
+  }
+
+  .hero__logo-mark {
+    width: 48px;
+    height: 48px;
   }
 
   .header__actions {
