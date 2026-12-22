@@ -130,6 +130,12 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  document.querySelectorAll('input[name="consent"]').forEach((cb) => {
+    cb.addEventListener('change', () => {
+      cb.setCustomValidity('');
+    });
+  });
+
   // Modals
   const callbackModal = document.getElementById('callbackModal');
   const modalSubject = document.getElementById('modalSubject');
@@ -337,6 +343,16 @@ document.addEventListener('DOMContentLoaded', () => {
         phoneInput.setCustomValidity('Укажите номер в формате +7-999-999-99-99');
         phoneInput.reportValidity();
         return;
+      }
+
+      const consentInput = form.querySelector('input[name="consent"]');
+      if (consentInput && !consentInput.checked) {
+        consentInput.setCustomValidity('Необходимо дать согласие на обработку персональных данных (152-ФЗ)');
+        consentInput.reportValidity();
+        return;
+      }
+      if (consentInput) {
+        consentInput.setCustomValidity('');
       }
 
       const submitBtn = form.querySelector('button[type="submit"]');

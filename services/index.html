@@ -558,7 +558,10 @@
           <div>
             <div class="footer__brand">Лихошва и Кº <span class="footer__brand-sep">/</span> Адвокаты</div>
           </div>
-          <div class="footer__muted">© 2026 «Лихошва и Кº». Все права защищены.</div>
+          <div class="footer__legal">
+            <div class="footer__muted">© 2026 «Лихошва и Кº». Все права защищены.</div>
+            <a href="../privacy/" class="footer__policy-link">Политика обработки персональных данных</a>
+          </div>
         </div>
 
         <div class="footer__col">
@@ -642,6 +645,14 @@
             <input type="file" id="modalFiles" name="files" multiple accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.txt,.rtf" />
           </label>
           <div class="file-list" id="fileList"></div>
+        </div>
+        <div class="form-consent">
+          <label class="form-consent__label" for="modalConsent">
+            <input type="checkbox" id="modalConsent" name="consent" class="form-consent__checkbox" required />
+            <span class="form-consent__text">
+              Я даю согласие на обработку моих персональных данных в соответствии с <a href="../privacy/" target="_blank" rel="noopener">Политикой обработки персональных данных</a> (152&#8209;ФЗ).
+            </span>
+          </label>
         </div>
         <button type="submit" class="btn btn--primary" style="width: 100%;">Отправить</button>
       </form>

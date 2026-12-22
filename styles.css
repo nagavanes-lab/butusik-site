@@ -1359,6 +1359,25 @@ textarea.form-control {
   font-size: 0.9375rem;
 }
 
+.footer__legal {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer__policy-link {
+  font-size: 0.84rem;
+  color: rgba(255, 249, 227, 0.78);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  align-self: flex-start;
+  transition: color var(--transition);
+}
+
+.footer__policy-link:hover {
+  color: var(--accent-cream);
+}
+
 .footer__contacts-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1588,6 +1607,105 @@ textarea.form-control {
 
 .file-chip__remove:hover {
   color: var(--bg-espresso);
+}
+
+/* ==========================================================================
+   152-FZ Personal Data Consent Checkbox & Privacy Policy Document
+   ========================================================================== */
+.form-consent {
+  margin: 14px 0 18px;
+}
+
+.form-consent__label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 0.8125rem;
+  line-height: 1.48;
+  color: var(--text-secondary);
+  user-select: none;
+}
+
+.form-consent__checkbox {
+  width: 18px;
+  height: 18px;
+  min-width: 18px;
+  margin-top: 2px;
+  accent-color: var(--bg-espresso);
+  cursor: pointer;
+}
+
+.form-consent__text a {
+  color: var(--bg-espresso);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 500;
+}
+
+.form-consent__text a:hover {
+  color: var(--text-primary);
+}
+
+.privacy-document {
+  background: var(--bg-white);
+  border: 1px solid var(--border-light);
+  border-top: 4px solid var(--bg-espresso);
+  padding: 40px 44px;
+  color: var(--text-primary);
+  line-height: 1.68;
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.privacy-document__meta {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  padding-bottom: 18px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.privacy-document h2 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 28px 0 12px;
+  line-height: 1.3;
+}
+
+.privacy-document p {
+  font-size: 0.96875rem;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+}
+
+.privacy-document ul {
+  margin: 8px 0 14px 20px;
+  color: var(--text-secondary);
+  font-size: 0.96875rem;
+}
+
+.privacy-document li {
+  margin-bottom: 6px;
+}
+
+.privacy-document a {
+  color: var(--bg-espresso);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+  .privacy-document {
+    padding: 24px 18px;
+  }
+
+  .privacy-document h2 {
+    font-size: 1.125rem;
+    margin: 22px 0 10px;
+  }
 }
 
 /* ==========================================================================
